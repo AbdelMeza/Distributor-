@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distributor</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            box-sizing: border-box;
+            display: flex;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        .side-content {
+            width: 50%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            >.side-content {
+                max-width: 60%;
+                min-width: 300px;
+            }
+        }
+
+        .side-content .content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            width: 50%;
+            gap: 10px;
+
+            >input {
+                outline: none;
+                border: 1px solid transparent;
+                background: #ececec;
+                font-size: 16px;
+                border-radius: 8px;
+                height: 60px;
+                width: 100%;
+                padding: 0 20px;
+                transition: 0.2s;
+
+                &.empty {
+                    border-color: #ff4545;
+                    background: #e9e2e2;
+                }
+            }
+
+            >button {
+                background: #00c15d;
+                color: #fff;
+                border: none;
+                outline: none;
+                font-size: 16px;
+                border-radius: 8px;
+                padding: 15px 20px;
+                width: 100%;
+                cursor: pointer;
+            }
+
+        }
+
+        .side-content:nth-child(2) .content {
+            gap: 50px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="side-content">
+        <div class="content">
+            <input type="number" class="credit-card-number" placeholder="Credit card numer" maxlength="16">
+            <input type="text" class="expiration-time" placeholder="Expiration-time" maxlength="5">
+            <input type="text" class="cvv" placeholder="CVV" maxlength="3">
+        </div>
+    </div>
+    <div class="side-content">
+        <div class="content">
+            <input type="number" class="cash-ammount" placeholder="Ammount to withtdraw">
+            <button class="withdraw-button" onclick="verify()">Get my money</button>
+        </div>
+    </div>
+</body>
+<script>
+    let inputs = document.querySelectorAll('input')
+    let creditCardNumberInput = document.querySelector('.credit-card-number')
+    let expirationTimeInput = document.querySelector('.expiration-time')
+    let ammountCashInput = document.querySelector('.cash-ammount')
+    let cvvInput = document.querySelector('.cvv')
+
+    let userInfos = {
+        creditCardNumber: '5',
+        expirationTime: '5',
+        cvv: '5',
+    }
+
+    function withdraw() {
+        let ammoutValue = ammountCashInput.value
+        let cash = [500, 100, 50, 20, 10, 5, 1]
+
+        for (let i = 0; cash.length > i; i++) {
+            if (cash[i] <= ammoutValue && ammoutValue >= 0) {
+                ammoutValue -= cash[i]
+                console.log(ammoutValue, cash[i])
+                i = 0
+            } else {
+                ammoutValue -= cash[i + 1]
+                console.log(ammoutValue, cash[i + 1])
+                i = 0
+            }
+
+        }
+    }
+
+    function verify() {
+        let verfied = true
+
+        inputs.forEach(input => {
+            if (String(creditCardNumberInput.value) !== userInfos.creditCardNumber) {
+                creditCardNumberInput.classList.add('empty')
+            } else {
+                creditCardNumberInput.classList.remove('empty')
+            }
+
+            if (expirationTimeInput.value !== userInfos.expirationTime) {
+                expirationTimeInput.classList.add('empty')
+            } else {
+                expirationTimeInput.classList.remove('empty')
+            }
+
+            if (cvvInput.value !== userInfos.cvv) {
+                cvvInput.classList.add('empty')
+            } else {
+                cvvInput.classList.remove('empty')
+            }
+
+            if (ammountCashInput.value === '') {
+                ammountCashInput.classList.add('empty')
+            } else {
+                ammountCashInput.classList.remove('empty')
+            }
+
+            if (input.maxLength) {
+                if (input.value.length < input.maxLength) {
+                    input.classList.add('empty')
+                } else if (input.value.length === input.maxLength) {
+                    input.classList.remove('empty')
+                }
+            }
+
+            if (input.classList.contains('empty')) {
+                verfied = false
+            } else {
+                verfied = true
+            }
+        })
+
+        if (verfied) {
+            withdraw()
+        }
+    }
+
+    window.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+            verify()
+        }
+    })
+</script>
+
+</html>
